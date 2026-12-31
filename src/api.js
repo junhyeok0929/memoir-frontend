@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // 1. axios 인스턴스 생성
 const api = axios.create({
-  baseURL: 'http://172.30.1.7:8088',
+  baseURL: process.env.REACT_APP_API_URL || 'http://localhost:8088',
   headers: {
     'Content-Type': 'application/json',
   },
@@ -17,7 +17,6 @@ api.interceptors.request.use(
     // 토큰이 있다면 Authorization 헤더에 Bearer 토큰 추가
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
-      console.log('토큰 주입 성공:', token.substring(0, 10) + '...');
     } else {
       console.warn('토큰이 없습니다! 로그인이 필요할 수 있습니다.');
     }
